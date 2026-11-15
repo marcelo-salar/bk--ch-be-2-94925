@@ -4,6 +4,8 @@
 - npm init
 - estructura de carpetas
 - npm i express mongoose dotenv
+- npm i cookie-parser 
+- npm i jsonwebtoken (JWT)
 
 # Endpoint
 http://localhost:3000/api/sessions/register
