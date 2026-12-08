@@ -6,6 +6,7 @@
 - npm i express mongoose dotenv
 - npm i cookie-parser 
 - npm i jsonwebtoken (JWT)
+- npm install cookie-parser
 
 # Endpoint
 http://localhost:3000/api/sessions/register
@@ -15,8 +16,7 @@ http://localhost:3000/api/sessions/register
 {
   "first_name": "",
   "last_name": "",
-  "email": "marcelo1.salar@gmail.com",
-  "password": "clave12345"
+  "email": "marcelo@gmail.com",
 }
 ## Respuesta Email repetido
 {
@@ -28,8 +28,7 @@ http://localhost:3000/api/sessions/register
 {
   "first_name": "Marcelo",
   "last_name": "Salar",
-  "email": "marcelo.salar@gmail.com",
-  "password": "clave12345"
+  "email": "marcelo@gmail.com",
 }
 ## Respuesta Email repetido
 {
@@ -41,7 +40,7 @@ http://localhost:3000/api/sessions/register
 {
   "first_name": "Marcelo",
   "last_name": "Salar",
-  "email": "marcelo1.salar@gmail.com",
+  "email": "marcelo@gmail.com",
   "password": ""
 }
 ## Respuesta Contraseña Requerida
@@ -56,8 +55,6 @@ http://localhost:3000/api/sessions/register
   "message": "Formato de email invalido"
 }
 
-
-
 ## Respuesta endpoint 
 {
   "status": "success",
@@ -65,8 +62,50 @@ http://localhost:3000/api/sessions/register
     "id": "6af11bcb2b59b2a57a794f9b",
     "first_name": "Marcelo",
     "last_name": "Salar",
-    "email": "marcelo1.salar@gmail.com",
-    "password": "$2b$10$lD/OcJ1oxt9nJOKDzbxTFuQhejkaPd2BFZr08l/J3mfNtlYu57ix6",
+    "email": "marcelo@gmail.com",
     "role": "user"
   }
 }
+
+# CLASE 3
+  http://localhost:3000/api/sessions/stateless/login
+  {
+    "email": "marcelo@mail.com",
+    "password": "Secreta123"
+  }
+  # respuesta. 401
+  {
+    "status": "error",
+    "message": "Credenciales invalidas"
+  }
+  # respuesta. 200
+  {
+    "status": "success",
+    "message": "Login Correcto"
+  }
+
+  http://localhost:3000/api/sessions/current
+  # respuesta. 401
+  {
+    "status": "error",
+    "message": "No autenticado"
+  }
+  # respuesta. 200
+  {
+    "status": "success",
+    "payload": {
+      "id": "6b183811d58460bd4c319387",
+      "email": "marcelo@mail.com",
+      "role": "user"
+    }
+  }
+
+  http://localhost:3000/api/sessions/logout
+  # respuesta. 200
+  {
+    "status": "success",
+    "message": "Sesión cerrada"
+  }
+
+
+

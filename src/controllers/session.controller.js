@@ -1,5 +1,5 @@
 import { config } from "../config/config.js";
-import { SessionService } from "../services/sessionsServices.js";
+import { SessionService } from "../services/sessions.services.js";
 
 export class SessionController {
     static register = async (req, res) => {
@@ -39,7 +39,7 @@ export class SessionController {
                 })
             }
             
-            console.log(error);
+            // console.log(error);
             res.status(500).json({
                 status: "error",
                 message: "Error interno del servidor"
@@ -48,14 +48,15 @@ export class SessionController {
     };
 
     static login = async (req, res) => {
+        
         try {
-            const token = await SessionService.login(req.body ?? {});
+            const token = await SessionService.loginStateless(req.body ?? {});
 
             res.cookie('currentUser', token, {
                 httpOnly: true,
                 sameSite: 'lax',
                 secure: config.nodeEnv === 'production',
-                macAe: 3600
+                maxAge: 3600
             })
             res.status(200).json({
                 status: 'success',
@@ -82,10 +83,50 @@ export class SessionController {
     }
 
     static logout = async (req, res) => {
-        res.clearCookie('currentUser')
+        res.clearCookie('currentUser');
+
         res.status(200).json({
             status: 'success',
-            message: 'Logout correcto'
+            message: 'Sesión cerrada'
         })
+    }
+
+    // Stateless
+    static loginStateless = async (req, res) => {
+        try {
+            const token = await SessionService.loginStateless(req.body ?? {});
+
+            res.cookie('currentUser', token, {
+                httpOnly: true,
+                sameSite: 'lax',
+                secure: config.nodeEnv === 'production',
+                macAe: 3600000
+            })
+            res.status(200).json({
+                status: 'success',
+                message: 'Login Correcto'
+            })
+
+        } catch (error) {
+            
+            // Errores
+            if (error.statusCode) {
+                return res.status(error.statusCode).json({
+                    status: "error",
+                    message: error.message
+                })
+            }
+            
+            console.log(error);
+            res.status(500).json({
+                status: "error",
+                message: "Error interno del servidor"
+            });
+        }
+        
+    }
+
+    static current = async (req, res) => {
+        res.status(200).json({ status: 'success', payload: req.user });
     }
 }

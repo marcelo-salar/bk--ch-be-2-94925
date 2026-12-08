@@ -66,7 +66,6 @@ export class SessionService {
             first_name: newUser.first_name,
             last_name: newUser.last_name,
             email: newUser.email,
-            password: newUser.password,
             role: newUser.role
         }
 
@@ -82,15 +81,20 @@ export class SessionService {
     static authenticate = async ({email, password}) => {
         
         if ( typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
-            throw new Error("Email y contraseña son obligatorios");;
+            throw createServiceError(
+                "Email y contraseña son obligatorios",
+                400
+            );
         }
 
-        const user = await UsersRespository.findeByEmail(email.trim().toLowerCase())
-
+        const user    = await UsersRespository.findeByEmail(email.trim().toLowerCase())
         const isValid = user ? await isValidPassword(password, user.password) : false;
 
         if (!isValid) {
-            throw new Error("Credenciales invalidas");
+            throw createServiceError(
+                "Credenciales invalidas",
+                401
+            );
         }
 
         return { 

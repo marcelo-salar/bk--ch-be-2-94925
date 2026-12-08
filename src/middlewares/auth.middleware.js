@@ -1,8 +1,11 @@
 import { verifyToken } from "../utils/jwt.js";
 
-const unauthorizedResponse = (res) => {
-    res.status(401).json({ status: 'error', message: 'Unauthorized' });
-}
+const unauthorizedResponse = (res) => 
+    // Token inválido o expirado
+    res.status(401).json({ 
+        status: 'error', 
+        message: 'No autenticado'
+    });
 
 export const authMiddleware = (req, res, next) => {
     const token = req.cookies?.currentUser;
