@@ -1,6 +1,6 @@
 import { UsersRespository } from  '../repositories/users.repository.js';
-
-import { createHash } from '../utils/hash.js';
+import { createHash, isValidPassword } from '../utils/hash.js';
+import { generateToken } from '../utils/jwt.js';
 
 const createServiceError = (message, statusCode) => {
     const  error = new Error(message);
@@ -66,10 +66,42 @@ export class SessionService {
             first_name: newUser.first_name,
             last_name: newUser.last_name,
             email: newUser.email,
-            password: newUser.password,
             role: newUser.role
         }
 
     };
+
+    // JWT
+    static loginStateless = async (credentials = {}) => {
+        const user = await SessionService.authenticate(credentials);
+
+        return generateToken(user);
+    }
+
+    static authenticate = async ({email, password}) => {
+        
+        if ( typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+            throw createServiceError(
+                "Email y contraseña son obligatorios",
+                400
+            );
+        }
+
+        const user    = await UsersRespository.findeByEmail(email.trim().toLowerCase())
+        const isValid = user ? await isValidPassword(password, user.password) : false;
+
+        if (!isValid) {
+            throw createServiceError(
+                "Credenciales invalidas",
+                401
+            );
+        }
+
+        return { 
+            id: String(user._id), 
+            email: user.email, 
+            role: user.role
+        };
+    }
 
 }

@@ -5,5 +5,7 @@ dotenv.config();
 export const config = {
     port: process.env.PORT ?? 3000,
     nodeEnv: process.env.NODE_ENV ?? 'developement',
-    mongoURL: process.env.MONGO_URL
+    mongoURL: process.env.MONGO_URL,
+    jwsSecret: process.env.JWT_SECRET,
+    jwtExpiresIn: process.env.JWT_EXPIRES_IN
 };
